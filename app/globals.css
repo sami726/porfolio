@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global dark elegant gradient background */
+html, body, #__next {
+	height: 100%;
+}
+
+:root { color-scheme: light dark; }
+
+:root {
+  --background: 0 0% 97%;
+  --foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+}
+
+body {
+    @apply bg-background text-foreground;
+    /* Light mode: plain background (no image) */
+    background-image: none;
+    font-size: 17px;
+    line-height: 1.6;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+/* Headings use display font */
+h1, h2, h3, .font-heading {
+  font-family: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui;
+  letter-spacing: -0.02em;
+}
+
+/* Soft shadow utility */
+.shadow-soft {
+	box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Hero background helper that uses the public image directly */
+.hero-bg {
+    /* default: no image in light mode */
+    background-image: none !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark mode: apply global image and hero image */
+.dark body {
+    background-image: url('/images/background.jpg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.dark .hero-bg {
+    background-image: url('/images/background.jpg.png') !important;
+}
+
+/* Glitch text effect */
+/* Glitch styles removed from default usage for a cleaner look (kept for optional future use) */
+.glitch { text-shadow: none; }
+
+@keyframes glitchShift {
+	0% { clip-path: inset(0 0 88% 0); }
+	20% { clip-path: inset(0 0 0 0); }
+	40% { clip-path: inset(60% 0 0 0); }
+	60% { clip-path: inset(0 0 0 0); }
+	80% { clip-path: inset(0 0 75% 0); }
+	100% { clip-path: inset(0 0 0 0); }
+}
+
+/* Skip link baseline */
+.skip-link {
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+	width: auto;
+	height: auto;
+	@apply z-50 rounded bg-foreground px-3 py-2 text-background shadow-soft;
+}
+
+:root {
+  --radius: 12px;
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Remove token-based override to keep gradient visible */
+
+.container-inner {
+  @apply mx-auto max-w-5xl px-4 sm:px-6 lg:px-8;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  @apply bg-primary text-primary-foreground shadow-soft;
+}
+
+/* Prose defaults */
+.prose :where(a) {
+  @apply underline underline-offset-4 decoration-muted-foreground hover:text-foreground;
+}
+
+
